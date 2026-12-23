@@ -1,0 +1,12 @@
+name: Build ISO for MyOS
+on: [workflow_dispatch]
+jobs:
+  iso:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker run --rm --privileged -v "$PWD:/os" -w /os debian:bookworm bash build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: myos-iso
+          path: iso/myos-liveiso-live-image-amd64.hybrid.iso
