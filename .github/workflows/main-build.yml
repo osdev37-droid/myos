@@ -5,8 +5,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: docker run --rm --privileged -v "$PWD:/os" -w /os/myos debian:bookworm bash build.sh
+      - run: docker run --rm --privileged -v "$PWD:/os" -w /os debian:bookworm bash build.sh
       - uses: actions/upload-artifact@v4
         with:
           name: myos-iso
-          path: myos/iso/live-image-amd64.hybrid.iso
+          path: iso/live-image-amd64.hybrid.iso
